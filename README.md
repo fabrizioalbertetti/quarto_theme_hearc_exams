@@ -1,4 +1,9 @@
-# Thème HE-Arc Ingénierie pour examens — extension Quarto
+# Extension Quarto : thème d'examens HE-Arc Ingénierie (PDF, énoncé et corrigé)
+
+> [!WARNING]
+> **Version en développement.** Cette extension est encore en cours de développement
+> et a été créée principalement avec l'IA générative. Vérifiez les rendus avant de les
+> distribuer.
 
 Ce format Quarto produit, à partir d'un seul fichier `.qmd`, l'**énoncé** d'un examen HE-Arc (avec des boîtes de réponse) et son **corrigé** (avec les solutions), tous deux en PDF.
 
@@ -11,16 +16,16 @@ Ce format Quarto produit, à partir d'un seul fichier `.qmd`, l'**énoncé** d'u
 
 ## Installation
 
-Dans un nouveau dossier, pour récupérer le gabarit complet (extension, `_quarto.yml` et `CP_exemple.qmd`) :
+Dans un nouveau dossier, pour récupérer le gabarit complet (extension, `_quarto.yml`, `CP_exemple.qmd` et `QCM_exemple.qmd`) :
 
 ```bash
-quarto use template fabrizioalbertetti/quarto_theme_hearc_exams
+quarto use template fabrizioalbertetti/quarto_theme_hearc_exams/example
 ```
 
 Pour ajouter seulement l'extension à un projet existant :
 
 ```bash
-quarto add fabrizioalbertetti/quarto_theme_hearc_exams/extension
+quarto add fabrizioalbertetti/quarto_theme_hearc_exams
 ```
 
 ## Utilisation
@@ -177,4 +182,13 @@ _extensions/theme-hearc-exams/
 ├── couleurs.lua          [texte]{.couleur}
 ├── svg.lua               SVG / .drawio.svg -> PDF via Typst
 └── logo-he-arc-ing.jpg
+```
+
+## Développement
+
+L'exemple utilise une copie de l'extension (`example/_extensions/`). Après chaque modification dans `_extensions/`, la recopier puis regénérer l'exemple et les captures du README (`images/`) :
+
+```sh
+cp -r _extensions/theme-hearc-exams/. example/_extensions/fabrizioalbertetti/theme-hearc-exams/
+cd example && quarto render     # → example/*.pdf
 ```
